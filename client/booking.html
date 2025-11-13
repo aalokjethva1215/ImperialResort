@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Stay - ImperialResort</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-hotel"></i> ImperialResort
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="../admin/login.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero" style="height: 30vh;">
+        <div class="hero-content">
+            <h1>Book Your Stay</h1>
+            <p>Complete your reservation in just a few simple steps</p>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="section">
+        <div class="container">
+            <div class="form-container" style="max-width: 800px;">
+                <h2 class="text-center mb-3">Reservation Details</h2>
+                <form id="bookingForm">
+                    <!-- Guest Information -->
+                    <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: #2c3e50;">Guest Information</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stay Details -->
+                    <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: #2c3e50;">Stay Details</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div class="form-group">
+                                <label for="checkinDate">Check-in Date *</label>
+                                <input type="date" id="checkinDate" name="checkinDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutDate">Check-out Date *</label>
+                                <input type="date" id="checkoutDate" name="checkoutDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="roomType">Room Type *</label>
+                                <select id="roomType" name="roomType" required>
+                                    <option value="">Select Room Type</option>
+                                    <option value="standard">Standard Room - $120/night</option>
+                                    <option value="deluxe">Deluxe Room - $180/night</option>
+                                    <option value="executive">Executive Suite - $280/night</option>
+                                    <option value="presidential">Presidential Suite - $450/night</option>
+                                    <option value="family">Family Room - $220/night</option>
+                                    <option value="honeymoon">Honeymoon Suite - $350/night</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="guests">Number of Guests *</label>
+                                <select id="guests" name="guests" required>
+                                    <option value="">Select Guests</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6+ Guests</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Services -->
+                    <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: #2c3e50;">Additional Services</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" name="services" value="breakfast">
+                                    Breakfast Package (+$25/day)
+                                </label>
+                            </div>
+                            <div>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" name="services" value="spa">
+                                    Spa Package (+$80/day)
+                                </label>
+                            </div>
+                            <div>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" name="services" value="parking">
+                                    Valet Parking (+$20/day)
+                                </label>
+                            </div>
+                            <div>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" name="services" value="airport">
+                                    Airport Transfer (+$45)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Special Requests -->
+                    <div class="form-group">
+                        <label for="specialRequests">Special Requests</label>
+                        <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Any special requests or requirements..."></textarea>
+                    </div>
+
+                    <!-- Booking Summary -->
+                    <div id="bookingSummary" style="background-color: #e8f5e8; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; display: none;">
+                        <h3 style="margin-bottom: 1rem; color: #2c3e50;">Booking Summary</h3>
+                        <div id="summaryContent"></div>
+                        <div style="border-top: 2px solid #2c3e50; margin-top: 1rem; padding-top: 1rem;">
+                            <h4 id="totalAmount" style="color: #e74c3c;"></h4>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center">
+                        <button type="button" id="calculateBtn" class="btn btn-secondary" style="margin-right: 1rem;">Calculate Total</button>
+                        <button type="submit" class="btn">Complete Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="container">
+                <div class="footer-main">
+                    <!-- Brand Section -->
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-hotel"></i>
+                            ImperialResort
+                        </div>
+                        <p class="footer-description">
+                            Experience luxury and comfort at ImperialResort, Gujarat's premier destination for unforgettable stays. Located in the heart of Rajkot, we offer world-class amenities and exceptional hospitality.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms</a></li>
+                            <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                            <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Services -->
+                    <div class="footer-section">
+                        <h4>Services</h4>
+                        <ul class="footer-links">
+                            <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Online Booking</a></li>
+                            <li><a href="#"><i class="fas fa-spa"></i> Spa & Wellness</a></li>
+                            <li><a href="#"><i class="fas fa-utensils"></i> Restaurant</a></li>
+                            <li><a href="#"><i class="fas fa-car"></i> Airport Transfer</a></li>
+                            <li><a href="#"><i class="fas fa-concierge-bell"></i> Concierge</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="footer-section">
+                        <h4>Contact Info</h4>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Imperial Palace Road<br>Rajkot, Gujarat 360001</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 281 234 5678</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@imperialresort.in</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>24/7 Front Desk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 ImperialResort Hotel. All rights reserved.</p>
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="../admin/login.html">Admin</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Room prices in INR
+        const roomPrices = {
+            'standard': 9999,
+            'deluxe': 14999,
+            'executive': 23299,
+            'presidential': 37499,
+            'family': 18299,
+            'honeymoon': 29199
+        };
+
+        // Service prices in INR
+        const servicePrices = {
+            'breakfast': 2099,
+            'spa': 6699,
+            'parking': 1699,
+            'airport': 3799
+        };
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkinDate').setAttribute('min', today);
+        document.getElementById('checkoutDate').setAttribute('min', today);
+
+        // Pre-fill form from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('checkin')) document.getElementById('checkinDate').value = urlParams.get('checkin');
+        if (urlParams.get('checkout')) document.getElementById('checkoutDate').value = urlParams.get('checkout');
+        if (urlParams.get('guests')) document.getElementById('guests').value = urlParams.get('guests');
+        if (urlParams.get('room')) document.getElementById('roomType').value = urlParams.get('room');
+
+        // Calculate total function
+        document.getElementById('calculateBtn').addEventListener('click', function() {
+            const checkin = new Date(document.getElementById('checkinDate').value);
+            const checkout = new Date(document.getElementById('checkoutDate').value);
+            const roomType = document.getElementById('roomType').value;
+            const services = document.querySelectorAll('input[name="services"]:checked');
+
+            if (!checkin || !checkout || !roomType) {
+                alert('Please fill in check-in date, check-out date, and room type to calculate total.');
+                return;
+            }
+
+            const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+            if (nights <= 0) {
+                alert('Check-out date must be after check-in date.');
+                return;
+            }
+
+            const roomPrice = roomPrices[roomType];
+            let serviceTotal = 0;
+            let servicesList = [];
+
+            services.forEach(service => {
+                const serviceValue = service.value;
+                if (serviceValue === 'airport') {
+                    serviceTotal += servicePrices[serviceValue];
+                    servicesList.push(`${service.parentElement.textContent.trim()}`);
+                } else {
+                    serviceTotal += servicePrices[serviceValue] * nights;
+                    servicesList.push(`${service.parentElement.textContent.trim()}`);
+                }
+            });
+
+            const subtotal = (roomPrice * nights) + serviceTotal;
+            const tax = subtotal * 0.12; // 12% tax
+            const total = subtotal + tax;
+
+            const summaryContent = `
+                <p><strong>Room:</strong> ${document.getElementById('roomType').selectedOptions[0].text}</p>
+                <p><strong>Nights:</strong> ${nights}</p>
+                <p><strong>Room Total:</strong> ₹${(roomPrice * nights).toLocaleString('en-IN')}</p>
+                ${servicesList.length > 0 ? `<p><strong>Services:</strong> ${servicesList.join(', ')}</p>` : ''}
+                ${serviceTotal > 0 ? `<p><strong>Services Total:</strong> ₹${serviceTotal.toLocaleString('en-IN')}</p>` : ''}
+            `;
+
+            document.getElementById('summaryContent').innerHTML = summaryContent;
+            document.getElementById('totalAmount').textContent = `Total Amount: ₹${total.toLocaleString('en-IN')}`;
+            document.getElementById('bookingSummary').style.display = 'block';
+        });
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'checkinDate', 'checkoutDate', 'roomType', 'guests'];
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!document.getElementById(field).value) {
+                    isValid = false;
+                    document.getElementById(field).style.borderColor = '#e74c3c';
+                } else {
+                    document.getElementById(field).style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!isValid) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simulate booking confirmation
+            alert('Booking submitted successfully! You will receive a confirmation email shortly.');
+            
+            // In a real application, this would send data to a server
+            console.log('Booking data:', new FormData(this));
+        });
+    </script>
+</body>
+</html>

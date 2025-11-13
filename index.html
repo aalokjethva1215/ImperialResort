@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperial Resort - Welcome</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-hotel"></i> ImperialResort
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="client/rooms.html">Rooms</a></li>
+                <li><a href="client/gallery.html">Gallery</a></li>
+                <li><a href="client/about.html">About</a></li>
+                <li><a href="client/contact.html">Contact</a></li>
+                <li><a href="client/login.html">Login</a></li>
+                <li><a href="client/register.html">Register</a></li>
+                <li><a href="admin/login.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 style="font-size: 3.5rem; font-weight: 700; margin-bottom: 1.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Welcome to ImperialResort</h1>
+            <p style="font-size: 1.25rem; margin-bottom: 2rem; max-width: 600px; line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">Experience unparalleled comfort and luxury in the heart of the city. Your perfect getaway awaits.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <a href="client/booking.html" class="btn" style="padding: 1rem 2rem; font-size: 1.1rem;">Book Now</a>
+                <a href="client/rooms.html" class="btn btn-secondary" style="padding: 1rem 2rem; font-size: 1.1rem;">View Rooms</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Choose ImperialResort?</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-wifi" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                        <h3 class="card-title">Free Wi-Fi</h3>
+                        <p>Stay connected with complimentary high-speed internet throughout the hotel.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-swimming-pool" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                        <h3 class="card-title">Swimming Pool</h3>
+                        <p>Relax and unwind in our beautiful outdoor swimming pool with city views.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-utensils" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                        <h3 class="card-title">Fine Dining</h3>
+                        <p>Enjoy exquisite cuisine at our award-winning restaurant with world-class chefs.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-concierge-bell" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                        <h3 class="card-title">24/7 Service</h3>
+                        <p>Our dedicated staff is available around the clock to ensure your comfort.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-spa" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                        <h3 class="card-title">Spa & Wellness</h3>
+                        <p>Rejuvenate your body and mind at our full-service spa and wellness center.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-car" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                        <h3 class="card-title">Valet Parking</h3>
+                        <p>Convenient valet parking service for all our guests with secure facilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Booking Section -->
+    <section class="section" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Quick Booking</h2>
+            <div class="form-container">
+                <form id="quickBookingForm">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label for="checkin">Check-in Date</label>
+                            <input type="date" id="checkin" name="checkin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout">Check-out Date</label>
+                            <input type="date" id="checkout" name="checkout" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Guests</label>
+                            <select id="guests" name="guests" required>
+                                <option value="">Select guests</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5+">5+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn">Check Availability</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="container">
+                <div class="footer-main">
+                    <!-- Brand Section -->
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="fas fa-hotel"></i>
+                            ImperialResort
+                        </div>
+                        <p class="footer-description">
+                            Experience luxury and comfort at ImperialResort, Gujarat's premier destination for unforgettable stays. Located in the heart of Rajkot, we offer world-class amenities and exceptional hospitality.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="client/rooms.html"><i class="fas fa-bed"></i> Rooms</a></li>
+                            <li><a href="client/gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                            <li><a href="client/about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                            <li><a href="client/contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Services -->
+                    <div class="footer-section">
+                        <h4>Services</h4>
+                        <ul class="footer-links">
+                            <li><a href="client/booking.html"><i class="fas fa-calendar-check"></i> Online Booking</a></li>
+                            <li><a href="#"><i class="fas fa-spa"></i> Spa & Wellness</a></li>
+                            <li><a href="#"><i class="fas fa-utensils"></i> Restaurant</a></li>
+                            <li><a href="#"><i class="fas fa-car"></i> Airport Transfer</a></li>
+                            <li><a href="#"><i class="fas fa-concierge-bell"></i> Concierge</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="footer-section">
+                        <h4>Contact Info</h4>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Imperial Palace Road<br>Rajkot, Gujarat 360001</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 281 234 5678</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@imperialresort.in</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>24/7 Front Desk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 ImperialResort Hotel. All rights reserved.</p>
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="admin/login.html">Admin</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quick booking form handler
+        document.getElementById('quickBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const guests = document.getElementById('guests').value;
+            
+            if (checkin && checkout && guests) {
+                window.location.href = `client/booking.html?checkin=${checkin}&checkout=${checkout}&guests=${guests}`;
+            }
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkin').setAttribute('min', today);
+        document.getElementById('checkout').setAttribute('min', today);
+    </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ImperialResort</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Sidebar -->
+    <nav class="admin-sidebar">
+        <div style="padding: 1rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div class="logo" style="color: #e74c3c; font-size: 1.5rem;">
+                <i class="fas fa-hotel"></i> ImperialResort
+            </div>
+            <p style="color: #bdc3c7; font-size: 0.9rem; margin-top: 0.5rem;">Admin Portal</p>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="bookings.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="rooms.html"><i class="fas fa-bed"></i> Room Management</a></li>
+            <li><a href="guests.html"><i class="fas fa-users"></i> Guest Management</a></li>
+            <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+        
+        <div style="position: absolute; bottom: 1rem; left: 1rem; right: 1rem; text-align: center; color: #bdc3c7; font-size: 0.8rem;">
+            <p>Logged in as: <strong id="currentUser">Admin</strong></p>
+        </div>
+    </nav>
+
+    <!-- Admin Content -->
+    <div class="admin-content">
+        <!-- Header -->
+        <div style="background: white; padding: 1rem 2rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1 style="color: #2c3e50; margin: 0;">Dashboard</h1>
+                <p style="color: #6c757d; margin: 0;">Welcome back! Here's what's happening at your hotel.</p>
+            </div>
+            <div style="color: #6c757d;">
+                <i class="fas fa-calendar"></i> <span id="currentDate"></span>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <div class="card">
+                <div class="card-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3 style="color: #e74c3c; font-size: 2rem; margin: 0;">87</h3>
+                            <p style="color: #6c757d; margin: 0;">Total Bookings</p>
+                        </div>
+                        <i class="fas fa-calendar-check" style="font-size: 2rem; color: #e74c3c; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3 style="color: #27ae60; font-size: 2rem; margin: 0;">142</h3>
+                            <p style="color: #6c757d; margin: 0;">Occupied Rooms</p>
+                        </div>
+                        <i class="fas fa-bed" style="font-size: 2rem; color: #27ae60; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3 style="color: #3498db; font-size: 2rem; margin: 0;">8</h3>
+                            <p style="color: #6c757d; margin: 0;">Available Rooms</p>
+                        </div>
+                        <i class="fas fa-door-open" style="font-size: 2rem; color: #3498db; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3 style="color: #f39c12; font-size: 2rem; margin: 0;">₹23,67,450</h3>
+                            <p style="color: #6c757d; margin: 0;">Today's Revenue</p>
+                        </div>
+                        <i class="fas fa-dollar-sign" style="font-size: 2rem; color: #f39c12; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+            <!-- Recent Bookings -->
+            <div class="card">
+                    <div class="card-content">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 class="text-primary" style="margin: 0;">Recent Bookings</h3>
+                            <span class="text-muted" style="font-size: 0.9rem;">Last 24 hours</span>
+                        </div>
+                        <div class="table">
+                            <table style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: left; padding: 0.75rem 0.5rem; border-bottom: 2px solid #e9ecef; color: #6c757d; font-weight: 600; font-size: 0.9rem;">Guest Name</th>
+                                        <th style="text-align: left; padding: 0.75rem 0.5rem; border-bottom: 2px solid #e9ecef; color: #6c757d; font-weight: 600; font-size: 0.9rem;">Room</th>
+                                        <th style="text-align: left; padding: 0.75rem 0.5rem; border-bottom: 2px solid #e9ecef; color: #6c757d; font-weight: 600; font-size: 0.9rem;">Check-in</th>
+                                        <th style="text-align: left; padding: 0.75rem 0.5rem; border-bottom: 2px solid #e9ecef; color: #6c757d; font-weight: 600; font-size: 0.9rem;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid #f8f9fa;">
+                                        <td style="padding: 0.75rem 0.5rem; font-weight: 500;">Arjun Patel</td>
+                                        <td style="padding: 0.75rem 0.5rem; color: #6c757d;">Deluxe Room</td>
+                                        <td style="padding: 0.75rem 0.5rem; color: #6c757d;">Today</td>
+                                        <td style="padding: 0.75rem 0.5rem;"><span class="status-badge text-success" style="background: #e8f5e8; color: #27ae60; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500;">Confirmed</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #f8f9fa;">
+                                        <td style="padding: 0.75rem 0.5rem; font-weight: 500;">Priya Sharma</td>
+                                        <td style="padding: 0.75rem 0.5rem; color: #6c757d;">Executive Suite</td>
+                                        <td style="padding: 0.75rem 0.5rem; color: #6c757d;">Tomorrow</td>
+                                        <td style="padding: 0.75rem 0.5rem;"><span class="status-badge text-warning" style="background: #fff3cd; color: #f39c12; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500;">Pending</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #f8f9fa;">
+                                        <td style="padding: 0.75rem 0.5rem; font-weight: 500;">Rajesh Kumar</td>
+                                        <td style="padding: 0.75rem 0.5rem; color: #6c757d;">Presidential Suite</td>
+                                        <td style="padding: 0.75rem 0.5rem; color: #6c757d;">Dec 15</td>
+                                        <td style="padding: 0.75rem 0.5rem;"><span class="status-badge text-success" style="background: #e8f5e8; color: #27ae60; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500;">Confirmed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 0.75rem 0.5rem; font-weight: 500;">Kavya Joshi</td>
+                                        <td style="padding: 0.75rem 0.5rem; color: #6c757d;">Family Room</td>
+                                        <td style="padding: 0.75rem 0.5rem; color: #6c757d;">Dec 16</td>
+                                        <td style="padding: 0.75rem 0.5rem;"><span class="status-badge text-success" style="background: #e8f5e8; color: #27ae60; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500;">Confirmed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e9ecef;">
+                            <a href="bookings.html" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">View All Bookings</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions & Alerts -->
+                <div>
+                    <!-- Quick Actions -->
+                    <div class="card" style="margin-bottom: 1.5rem;">
+                        <div class="card-content">
+                            <h3 class="text-primary" style="margin-bottom: 1.5rem; font-size: 1.25rem;">Quick Actions</h3>
+                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                <a href="bookings.html" class="btn" style="text-align: left; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                                    <i class="fas fa-plus" style="width: 16px;"></i> New Booking
+                                </a>
+                                <a href="rooms.html" class="btn btn-secondary" style="text-align: left; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                                    <i class="fas fa-cog" style="width: 16px;"></i> Manage Rooms
+                                </a>
+                                <a href="guests.html" class="btn btn-secondary" style="text-align: left; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                                    <i class="fas fa-user-plus" style="width: 16px;"></i> Add Guest
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts -->
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="text-primary" style="margin-bottom: 1.5rem; font-size: 1.25rem;">Alerts</h3>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; border-left: 4px solid #f39c12;">
+                                    <h5 style="margin: 0 0 0.25rem 0; color: #856404; font-size: 0.95rem;">Maintenance Due</h5>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #6c757d;">Room 205 scheduled for cleaning</p>
+                                </div>
+                                <div style="background: #d4edda; padding: 1rem; border-radius: 8px; border-left: 4px solid #27ae60;">
+                                    <h5 style="margin: 0 0 0.25rem 0; color: #155724; font-size: 0.95rem;">VIP Arrival</h5>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #6c757d;">Presidential Suite guest arriving today</p>
+                                </div>
+                                <div style="background: #f8d7da; padding: 1rem; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                                    <h5 style="margin: 0 0 0.25rem 0; color: #721c24; font-size: 0.95rem;">Overbooking Alert</h5>
+                                    <p style="margin: 0; font-size: 0.85rem; color: #6c757d;">Standard rooms overbooked for weekend</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Occupancy Chart -->
+        <div class="card" style="margin-top: 2rem;">
+            <div class="card-content">
+                <h3 style="color: #2c3e50; margin-bottom: 1.5rem;">Weekly Occupancy Rate</h3>
+                <div style="background-color: #f8f9fa; height: 300px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #6c757d;">
+                    <div class="text-center">
+                        <i class="fas fa-chart-bar" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Occupancy chart would be displayed here<br>Current week: 94.7% average occupancy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Set current user
+        document.getElementById('currentUser').textContent = sessionStorage.getItem('adminUsername') || 'Admin';
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.removeItem('adminLoggedIn');
+                sessionStorage.removeItem('adminUsername');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Simulate real-time updates
+        function updateStats() {
+            // In a real application, this would fetch data from an API
+            const bookings = document.querySelector('.card-content h3');
+            if (bookings && bookings.textContent === '87') {
+                // Simulate a new booking
+                setTimeout(() => {
+                    bookings.textContent = '88';
+                }, 5000);
+            }
+        }
+
+        // Start real-time updates
+        updateStats();
+    </script>
+</body>
+</html>

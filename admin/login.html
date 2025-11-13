@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - ImperialResort</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div class="form-container" style="max-width: 400px; margin: 2rem;">
+        <div class="text-center mb-3">
+            <div class="logo" style="font-size: 2.5rem; color: #8e44ad; margin-bottom: 1rem;">
+                <i class="fas fa-hotel"></i> ImperialResort
+            </div>
+            <h2 style="color: #2c3e50; margin-bottom: 0.5rem;">Admin Portal</h2>
+            <p style="color: #6c757d;">Please sign in to access the admin dashboard</p>
+        </div>
+
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div style="position: relative;">
+                    <input type="text" id="username" name="username" required style="padding-left: 3rem;">
+                    <i class="fas fa-user" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #6c757d;"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="password" name="password" required style="padding-left: 3rem;">
+                    <i class="fas fa-lock" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #6c757d;"></i>
+                    <button type="button" id="togglePassword" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: #6c757d; cursor: pointer;">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" name="remember" value="yes">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; background-color: #8e44ad;">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="#" style="color: #8e44ad; text-decoration: none;">Forgot your password?</a>
+        </div>
+
+        <div class="text-center mt-3" style="padding-top: 1rem; border-top: 1px solid #ddd;">
+            <a href="../index.html" style="color: #6c757d; text-decoration: none;">
+                <i class="fas fa-arrow-left"></i> Back to Website
+            </a>
+        </div>
+
+       
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple demo authentication
+            if (username === 'admin' && password === 'admin123') {
+                // Store login status (in real app, this would be a secure token)
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                sessionStorage.setItem('adminUsername', username);
+                
+                // Redirect to dashboard
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Invalid credentials. Please use the demo credentials provided.');
+                
+                // Highlight incorrect fields
+                document.getElementById('username').style.borderColor = '#e74c3c';
+                document.getElementById('password').style.borderColor = '#e74c3c';
+                
+                setTimeout(() => {
+                    document.getElementById('username').style.borderColor = '#ddd';
+                    document.getElementById('password').style.borderColor = '#ddd';
+                }, 3000);
+            }
+        });
+
+        // Auto-fill demo credentials on page load
+        window.addEventListener('load', function() {
+            document.getElementById('username').value = 'admin';
+            document.getElementById('password').value = 'admin123';
+        });
+    </script>
+</body>
+</html>
